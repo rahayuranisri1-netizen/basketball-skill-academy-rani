@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2252%22 font-size=%2252%22>🏀</text></svg>">
+  <title>Basketball Skill Academy | Rani Sri Rahayu</title>
+  <style>
+    :root {
+      --navy: #10233f;
+      --blue: #1769aa;
+      --orange: #ff9f1c;
+      --ink: #172033;
+      --muted: #637083;
+      --paper: #f5f8fc;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(120deg, #0c1d35, #145b91);
+      color: white;
+      padding: 22px max(6%, calc((100% - 1120px)/2));
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; font-size: 1.15rem; }
+    .navlinks { display: flex; gap: 16px; flex-wrap: wrap; }
+    .navlinks a {
+      color: #eaf4ff;
+      text-decoration: none;
+      font-size: .92rem;
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: auto;
+      padding: 62px 6% 72px;
+      color: white;
+    }
+
+    .eyebrow {
+      color: #ffd08a;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: .78rem;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 6vw, 4.4rem);
+      line-height: 1.08;
+      margin: 12px 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #e0ecf8;
+      font-size: 1.08rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #172033;
+      padding: 12px 20px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 34px 6% 70px;
+    }
+
+    .student {
+      background: white;
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      gap: 18px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      box-shadow: 0 5px 20px #10233f0a;
+    }
+
+    .student strong { color: var(--navy); }
+    section { padding-top: 38px; }
+    .section-head { margin-bottom: 18px; }
+    h2 {
+      color: var(--navy);
+      font-size: 1.8rem;
+      margin: 0 0 6px;
+    }
+    .sub { color: var(--muted); margin: 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e3eaf2;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 5px 20px #10233f08;
+    }
+
+    .card h3 {
+      color: var(--blue);
+      margin: 5px 0 8px;
+    }
+
+    .num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #e8f2fc;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fff2dc;
+      color: #8b5100;
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .steps li { margin: 7px 0; }
+
+    .callout {
+      border-left: 4px solid var(--orange);
+      background: #fff8ec;
+      padding: 15px 18px;
+      border-radius: 8px;
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      margin: 12px 0 6px;
+    }
+
+    .quiz label {
+      display: block;
+      padding: 8px 10px;
+      border: 1px solid #e0e7ef;
+      border-radius: 8px;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+
+    .quiz button {
+      border: 0;
+      background: var(--blue);
+      color: white;
+      padding: 11px 17px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .result { font-weight: 700; margin-top: 10px; }
+
+    footer {
+      background: var(--navy);
+      color: #dce8f5;
+      text-align: center;
+      padding: 25px 6%;
+      font-size: .9rem;
+    }
+
+    a:focus, button:focus, input:focus {
+      outline: 3px solid #ffbf69;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding-top: 44px; }
+      .navlinks { gap: 10px; }
+      .navlinks a { font-size: .82rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">🏀 BASKETBALL SKILL ACADEMY</div>
+      <div class="navlinks">
+        <a href="#tujuan">Tujuan</a>
+        <a href="#materi">Materi</a>
+        <a href="#latihan">Latihan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <div class="eyebrow">Media Pembelajaran Bola Basket</div>
+      <h1>Belajar Basket,<br>Berlatih Lebih Baik.</h1>
+      <p>Website pembelajaran sederhana untuk mengenal teknik dasar bola basket melalui penjelasan, tahapan latihan, keselamatan, dan evaluasi mandiri.</p>
+      <a class="btn" href="#materi">Mulai Belajar →</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="student">
+      <div><strong>Nama:</strong> Rani Sri Rahayu</div>
+      <div><strong>Kelas:</strong> 3 D</div>
+      <div><strong>NIM:</strong> 24521054</div>
+      <div><strong>Mata Kuliah:</strong> Pembelajaran Bola Basket</div>
+    </div>
+
+    <section id="tujuan">
+      <div class="section-head">
+        <h2>Tujuan Pembelajaran</h2>
+        <p class="sub">Setelah mempelajari website ini, pengguna diharapkan mampu:</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="num">1</div>
+          <h3>Memahami teknik</h3>
+          <p>Menjelaskan pengertian dan fungsi passing, dribbling, serta shooting.</p>
+        </div>
+        <div class="card">
+          <div class="num">2</div>
+          <h3>Mempraktikkan gerak</h3>
+          <p>Mempraktikkan tahapan dasar teknik dengan koordinasi dan kontrol yang baik.</p>
+        </div>
+        <div class="card">
+          <div class="num">3</div>
+          <h3>Mengevaluasi diri</h3>
+          <p>Mengidentifikasi kesalahan sederhana dan memperbaiki gerakan melalui latihan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="materi">
+      <div class="section-head">
+        <h2>Materi Teknik Dasar</h2>
+        <p class="sub">Pelajari konsep dan langkah utama setiap keterampilan.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Mengoper bola</span>
+          <h3>Chest Pass</h3>
+          <p>Operan dari depan dada menuju teman satu tim. Pegang bola di depan dada, langkahkan satu kaki ke depan, lalu dorong bola lurus menggunakan kedua tangan.</p>
+          <ul class="steps">
+            <li>Arahkan ibu jari ke bawah setelah bola dilepas.</li>
+            <li>Lihat sasaran sebelum mengoper.</li>
+            <li>Gunakan tenaga secukupnya agar operan mudah diterima.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Mengoper bola</span>
+          <h3>Bounce Pass</h3>
+          <p>Operan yang dipantulkan ke lantai sebelum diterima teman. Dorong bola ke lantai pada titik di antara pengoper dan penerima.</p>
+          <ul class="steps">
+            <li>Posisikan bola di depan badan.</li>
+            <li>Pantulkan bola dengan kedua tangan.</li>
+            <li>Sesuaikan arah dan kekuatan pantulan.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Menggiring bola</span>
+          <h3>Dribbling</h3>
+          <p>Gerakan memantulkan bola ke lantai secara berulang dengan satu tangan sambil bergerak atau mempertahankan posisi.</p>
+          <ul class="steps">
+            <li>Lutut sedikit ditekuk dan badan seimbang.</li>
+            <li>Pantulkan bola menggunakan ujung jari, bukan menepuk dengan telapak.</li>
+            <li>Pandangan sesekali ke depan untuk melihat situasi.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Menembak</span>
+          <h3>Shooting</h3>
+          <p>Usaha memasukkan bola ke ring untuk memperoleh angka. Gunakan tangan penembak untuk mendorong bola dan tangan lainnya sebagai penyeimbang.</p>
+          <ul class="steps">
+            <li>Berdiri seimbang menghadap ring.</li>
+            <li>Tekuk lutut dan fokus pada sasaran.</li>
+            <li>Luruskan lengan dan lakukan gerak lanjutan pergelangan tangan.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Penyelesaian</span>
+          <h3>Lay-up</h3>
+          <p>Tembakan jarak dekat ke ring setelah melakukan langkah mendekat. Pelajari urutan langkah dan tolakan secara perlahan, tanpa terburu-buru.</p>
+          <ul class="steps">
+            <li>Mulai dari kecepatan berjalan.</li>
+            <li>Koordinasikan langkah dengan tangan yang membawa bola.</li>
+            <li>Lepaskan bola ke arah papan pantul.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Gerak kaki</span>
+          <h3>Pivot</h3>
+          <p>Gerakan berputar dengan satu kaki sebagai poros untuk melindungi bola atau mencari arah operan.</p>
+          <ul class="steps">
+            <li>Tetapkan satu kaki sebagai kaki poros.</li>
+            <li>Putar badan dengan menjaga kaki poros tetap pada tempatnya.</li>
+            <li>Lindungi bola dan cari teman yang bebas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="latihan">
+      <div class="section-head">
+        <h2>Aktivitas Latihan Mandiri</h2>
+        <p class="sub">Lakukan di area yang aman dan sesuaikan dengan kemampuan.</p>
+      </div>
+      <div class="card">
+        <h3>Latihan passing berpasangan</h3>
+        <ol class="steps">
+          <li>Lakukan pemanasan ringan selama 5–10 menit.</li>
+          <li>Berdiri berhadapan dengan pasangan pada jarak yang nyaman.</li>
+          <li>Lakukan 10 chest pass dengan teknik yang benar.</li>
+          <li>Lanjutkan 10 bounce pass dengan arah pantulan yang terkontrol.</li>
+          <li>Tukar peran sebagai pengoper dan penerima.</li>
+          <li>Diskusikan apakah operan mudah diterima dan apa yang perlu diperbaiki.</li>
+        </ol>
+        <div class="callout">
+          <strong>Checklist pengamatan:</strong> posisi siap seimbang, pandangan ke sasaran, arah operan tepat, tenaga terkontrol, dan penerima siap menangkap.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Keselamatan Saat Berlatih</h2>
+        <p class="sub">Keselamatan menjadi bagian penting dari pembelajaran.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Sebelum latihan</h3>
+          <p>Periksa kondisi lapangan dan bola, gunakan alas kaki yang sesuai, lakukan pemanasan, serta singkirkan benda yang mengganggu.</p>
+        </div>
+        <div class="card">
+          <h3>Saat latihan</h3>
+          <p>Jaga jarak antarpeserta, ikuti instruksi, tingkatkan kesulitan secara bertahap, dan hentikan latihan jika merasa tidak nyaman.</p>
+        </div>
+        <div class="card">
+          <h3>Sesudah latihan</h3>
+          <p>Lakukan pendinginan ringan, rapikan alat, dan refleksikan keterampilan yang sudah berkembang.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kuis">
+      <div class="section-head">
+        <h2>Kuis Pemahaman</h2>
+        <p class="sub">Pilih jawaban yang paling tepat, lalu periksa hasilnya.</p>
+      </div>
+      <div class="card quiz">
+        <form id="quizForm">
+          <div class="quiz-question">1. Operan yang dilakukan dari depan dada disebut …</div>
+          <label><input type="radio" name="q1" value="a"> Bounce pass</label>
+          <label><input type="radio" name="q1" value="b"> Chest pass</label>
+          <label><input type="radio" name="q1" value="c"> Shooting</label>
+
+          <div class="quiz-question">2. Gerakan memantulkan bola sambil bergerak disebut …</div>
+          <label><input type="radio" name="q2" value="a"> Dribbling</label>
+          <label><input type="radio" name="q2" value="b"> Pivot</label>
+          <label><input type="radio" name="q2" value="c"> Rebound</label>
+
+          <div class="quiz-question">3. Dalam pivot, bagian yang menjadi poros adalah …</div>
+          <label><input type="radio" name="q3" value="a"> Kedua tangan</label>
+          <label><input type="radio" name="q3" value="b"> Kepala</label>
+          <label><input type="radio" name="q3" value="c"> Salah satu kaki</label>
+
+          <button type="button" onclick="checkQuiz()">Periksa Jawaban</button>
+          <div class="result" id="result" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Refleksi</h2>
+        <p class="sub">Gunakan pertanyaan ini setelah berlatih.</p>
+      </div>
+      <div class="card">
+        <ol>
+          <li>Teknik apa yang paling mudah saya lakukan? Mengapa?</li>
+          <li>Kesalahan apa yang masih sering terjadi?</li>
+          <li>Apa yang akan saya perbaiki pada latihan berikutnya?</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Sumber Rujukan</h2></div>
+      <div class="card">
+        <ul>
+          <li>FIBA. <em>Official Basketball Rules</em>. Situs resmi: <a href="https://www.fiba.basketball/" target="_blank" rel="noopener">fiba.basketball</a>.</li>
+          <li>Materi teknik dasar disusun sebagai ringkasan pembelajaran bola basket untuk pemula.</li>
+        </ul>
+        <p><strong>Catatan:</strong> Ilustrasi/video demonstrasi dapat ditambahkan oleh pengembang dengan mencantumkan sumber atau izin penggunaan aset.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Basketball Skill Academy · Media Pembelajaran Bola Basket<br>
+    Disusun oleh Rani Sri Rahayu · Kelas 3 D · NIM 24521054
+  </footer>
+
+  <script>
+    function checkQuiz() {
+      const answers = { q1: 'b', q2: 'a', q3: 'c' };
+      let score = 0;
+      let answered = 0;
+
+      for (const [q, a] of Object.entries(answers)) {
+        const picked = document.querySelector('input[name="' + q + '"]:checked');
+        if (picked) {
+          answered++;
+          if (picked.value === a) score++;
+        }
+      }
+
+      const out = document.getElementById('result');
+      if (answered < 3) {
+        out.textContent = 'Silakan jawab semua 3 pertanyaan terlebih dahulu.';
+        out.style.color = '#9a5a00';
+      } else {
+        out.textContent = 'Hasil: ' + score + ' dari 3 jawaban benar. ' +
+          (score === 3 ? 'Bagus! Kamu sudah memahami materi dasar.' : 'Pelajari kembali materi, lalu coba lagi.');
+        out.style.color = '#1769aa';
+      }
+    }
+  </script>
+</body>
+</html>
